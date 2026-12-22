@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心情气象台 · 今日情绪打卡</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>心情气象台</h1>
+      <p class="sub">记下今天的心情，回头看看自己走过的路。无需注册，记录只保存在本机。</p>
+    </header>
+
+    <!-- 第一步：选择心情 -->
+    <section class="card">
+      <h2>第一步 · 选择今天的心情</h2>
+      <div class="mood-grid" id="moodGrid">
+        <button type="button" class="mood" data-mood="开心" data-color="#f6c343">
+          <span class="emoji">😄</span><span>开心</span>
+        </button>
+        <button type="button" class="mood" data-mood="平静" data-color="#7fb3a6">
+          <span class="emoji">🙂</span><span>平静</span>
+        </button>
+        <button type="button" class="mood" data-mood="疲惫" data-color="#9aa5b1">
+          <span class="emoji">😪</span><span>疲惫</span>
+        </button>
+        <button type="button" class="mood" data-mood="焦虑" data-color="#e0a35c">
+          <span class="emoji">😰</span><span>焦虑</span>
+        </button>
+        <button type="button" class="mood" data-mood="低落" data-color="#6c8eb6">
+          <span class="emoji">😢</span><span>低落</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 第二步：写一句备注 -->
+    <section class="card">
+      <h2>第二步 · 写一句话（可选）</h2>
+      <textarea id="noteInput" rows="3" maxlength="120"
+        placeholder="今天发生了什么？比如：复习了一下午，晚上和同学吃了顿火锅。"></textarea>
+      <p class="hint">最多 120 字，不写也可以保存。</p>
+    </section>
+
+    <!-- 第三步：保存 -->
+    <section class="card">
+      <h2>第三步 · 保存今日记录</h2>
+      <button type="button" id="saveBtn" class="primary">保存记录</button>
+      <p class="hint" id="saveTip"></p>
+    </section>
+
+    <!-- 近 7 天心情分布 -->
+    <section class="card">
+      <h2>近 7 天心情分布</h2>
+      <div id="stats" class="stats"><p class="hint">保存记录后这里会显示分布。</p></div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="card">
+      <h2>历史记录</h2>
+      <div id="recordList" class="record-list"><p class="hint">还没有记录。</p></div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
