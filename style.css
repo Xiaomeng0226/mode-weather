@@ -1,0 +1,70 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Songti SC", sans-serif;
+  background: #f2f5f9;
+  color: #2b3440;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.hero { text-align: center; margin-bottom: 24px; }
+.hero h1 { font-size: 28px; letter-spacing: 2px; }
+.hero .sub { color: #5a6675; margin-top: 8px; font-size: 14px; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(40, 60, 90, 0.08);
+}
+.card h2 { font-size: 16px; margin-bottom: 14px; }
+
+.mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.mood {
+  border: 1px solid #e3e9f0;
+  background: #fafbfc;
+  border-radius: 12px;
+  padding: 12px 6px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  font-size: 14px; color: #2b3440;
+  transition: all .15s ease;
+}
+.mood .emoji { font-size: 24px; }
+.mood.active { border-color: #4a7fd6; background: #eaf2fc; }
+
+textarea {
+  width: 100%; border: 1px solid #d9e1ea; border-radius: 10px;
+  padding: 10px 12px; font-size: 14px; resize: vertical; font-family: inherit;
+}
+textarea:focus { outline: none; border-color: #4a7fd6; }
+
+.primary {
+  background: #4a7fd6; color: #fff; border: none; border-radius: 10px;
+  padding: 11px 28px; font-size: 15px; cursor: pointer;
+}
+.primary:hover { background: #3d6db8; }
+.hint { color: #8a95a3; font-size: 12px; margin-top: 8px; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 14px; }
+.stat-item { font-size: 13px; }
+.stat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+.record-list { display: flex; flex-direction: column; gap: 10px; }
+.record {
+  border: 1px solid #e8eef4; border-radius: 10px; padding: 12px 14px;
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.record .meta { font-size: 12px; color: #8a95a3; }
+.record .note { font-size: 14px; margin-top: 4px; }
+.record .del {
+  align-self: flex-start; background: none; border: none; color: #c25a5a;
+  cursor: pointer; font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .mood-grid { grid-template-columns: repeat(3, 1fr); }
+}
